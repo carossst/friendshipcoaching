@@ -242,7 +242,7 @@ ${guide.alternateFr ? `  <link rel="alternate" hreflang="en" href="${canonical}"
       </a>
       <div class="c-nav__actions">
         <a class="c-nav__link" href="/about.html">About</a>
-        <a class="c-btn c-btn--ghost c-btn--sm" href="/challenge.html">Start the free challenge</a>
+        <a class="c-btn c-btn--ghost c-btn--sm" href="/challenge.html"><span class="c-nav__long">Start the </span>free challenge</a>
       </div>
     </nav>
   </header>
