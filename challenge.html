@@ -77,7 +77,8 @@
     </a>
     <div class="c-nav__actions">
       <a class="c-nav__link" href="./about.html">About</a>
-      <a class="c-btn c-btn--ghost c-btn--sm" href="./index.html#challenge">Start the challenge</a>
+      <a class="c-nav__link" href="/fr/defi.html" lang="fr" hreflang="fr">Français</a>
+      <a class="c-btn c-btn--ghost c-btn--sm" href="#unlock" id="nav-challenge-link">Start the challenge</a>
     </div>
   </nav>
 </header>
@@ -487,6 +488,11 @@
       }
       if (gatedContent) {
         gatedContent.hidden = !unlocked;
+      }
+      var navChallengeLink = document.getElementById("nav-challenge-link");
+      if (navChallengeLink) {
+        navChallengeLink.setAttribute("href", unlocked ? "#progress" : "#unlock");
+        navChallengeLink.textContent = unlocked ? "My progress" : "Start the challenge";
       }
       return unlocked;
     }
