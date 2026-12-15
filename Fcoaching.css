@@ -17,7 +17,7 @@
 
   --color-ink: #241914;
   --color-ink-muted: #6C574C;
-  --color-ink-subtle: #87695B;
+  --color-ink-subtle: #7A5E51; /* 4.8:1 or more on every light background */
 
   --color-accent: #B04E30;
   --color-accent-hover: #973F27;
@@ -469,6 +469,31 @@ select {
 
 .c-nav__link:hover {
   color: var(--color-accent);
+}
+
+/* Small phones: the header must fit in about 320px. Hide the About link
+   (it is also in the footer), shorten the button label, tighten spacing. */
+@media (max-width: 30rem) {
+  .c-nav__inner {
+    gap: var(--space-3);
+  }
+
+  .c-nav__actions {
+    gap: var(--space-3);
+  }
+
+  .c-nav__actions .c-nav__link:not([lang]) {
+    display: none;
+  }
+
+  .c-nav__actions .c-btn {
+    padding-inline: 0.8em;
+    letter-spacing: 0.04em;
+  }
+
+  .c-nav__long {
+    display: none;
+  }
 }
 
 /* 7. Component - Button */
@@ -1995,4 +2020,19 @@ select {
   background: var(--color-danger-bg) !important;
   border-color: var(--color-danger-border) !important;
   color: var(--color-ink) !important;
+}
+
+/* Small phones: long button labels wrap instead of pushing the page wider
+   than the screen, and long links (DOI addresses in reference lists) break.
+   Kept at the end of the file so it overrides the button rules above. */
+@media (max-width: 30rem) {
+  .c-btn {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+
+  main a {
+    overflow-wrap: anywhere;
+  }
 }

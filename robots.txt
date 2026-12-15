@@ -1,14 +1,8 @@
 # robots.txt - thefriendshippractice.com
-# Public pages may be crawled. Transactional pages stay out of search.
+# All pages may be crawled. Transactional pages stay out of search with a noindex tag.
 
 User-agent: *
 Allow: /
-Disallow: /thank-you.html
-Disallow: /intake.html
-Disallow: /waitlist-confirmed.html
-Disallow: /challenge-confirmed.html
-Disallow: /404.html
-Disallow: /early-list-confirmed.html
 
 User-agent: OAI-SearchBot
 Allow: /

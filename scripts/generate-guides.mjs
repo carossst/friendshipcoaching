@@ -114,7 +114,7 @@ function renderGuide(guide, allGuides) {
           {
             "@type": "ListItem",
             "position": 2,
-            "name": guide.h1,
+            "name": guide.breadcrumb || guide.h1,
             "item": canonical
           }
         ]
@@ -242,7 +242,7 @@ ${guide.alternateFr ? `  <link rel="alternate" hreflang="en" href="${canonical}"
       </a>
       <div class="c-nav__actions">
         <a class="c-nav__link" href="/about.html">About</a>
-        <a class="c-btn c-btn--ghost c-btn--sm" href="/challenge.html">Start the free challenge</a>
+        <a class="c-btn c-btn--ghost c-btn--sm" href="/challenge.html"><span class="c-nav__long">Start the </span>free challenge</a>
       </div>
     </nav>
   </header>
@@ -253,7 +253,7 @@ ${guide.alternateFr ? `  <link rel="alternate" hreflang="en" href="${canonical}"
         <ol class="c-breadcrumb__list">
           <li class="c-breadcrumb__item"><a href="/">Home</a></li>
           <li class="c-breadcrumb__item"><a href="/guides/">Guides</a></li>
-          <li class="c-breadcrumb__item" aria-current="page">${esc(guide.h1)}</li>
+          <li class="c-breadcrumb__item" aria-current="page">${esc(guide.breadcrumb || guide.h1)}</li>
         </ol>
       </div>
     </nav>

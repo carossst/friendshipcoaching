@@ -1,0 +1,15 @@
+# GitHub Pages builds this site with Jekyll. The pages are plain HTML, so
+# Jekyll only needs to copy them. This list keeps internal project files
+# (notes, scripts, source data) off the public website. They stay visible
+# on GitHub, because the repository is public.
+exclude:
+  - "*.md"
+  - README.md
+  - IMPLEMENTATION_MEMORY.md
+  - SEO-PLAYBOOK.md
+  - coding/
+  - scripts/
+  - package.json
+  - seo-pages.json
+  - icons/README-icons.txt
+  - icons/icons-renamed.zip

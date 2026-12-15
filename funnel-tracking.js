@@ -58,10 +58,24 @@
       var link = event.target && event.target.closest ? event.target.closest("a[href]") : null;
       if (!link) return;
 
-      var url = sameSiteUrl(link.getAttribute("href"));
+      var rawHref = link.getAttribute("href") || "";
+      if (/^mailto:/i.test(rawHref)) {
+        if (/subject=[^&]*(coaching)/i.test(rawHref)) {
+          sendEvent("coaching-request", "Coaching spot email link click");
+        }
+        return;
+      }
+
+      var url = sameSiteUrl(rawHref);
       if (!url) return;
 
-      if (url.pathname === "/challenge.html" || url.pathname === "/fr/defi.html") {
+      if (
+        url.pathname === "/challenge.html" ||
+        url.pathname === "/fr/defi.html" ||
+        url.hash === "#challenge" ||
+        url.hash === "#defi" ||
+        url.hash === "#unlock"
+      ) {
         sendEvent("challenge-cta", "Challenge CTA click");
         return;
       }

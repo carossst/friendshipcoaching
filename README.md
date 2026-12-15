@@ -8,38 +8,34 @@ Live site : [thefriendshippractice.com](https://thefriendshippractice.com)
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | Page d'accueil + offre + FAQ |
-| `terms.html` | Conditions générales |
-| `privacy.html` | Politique de confidentialité |
-| `disclaimer.html` | Avertissement (coaching ≠ thérapie) |
-| `refund-cancellation.html` | Remboursement et annulation |
-| `thank-you.html` | Page après paiement Stripe |
-| `intake.html` | Questions d'intake (envoyée au client après paiement) |
-| `404.html` | Page d'erreur 404 |
-| `Fcoaching.css` | Feuille de style unique (mobile-first, sans JS) |
-| `CNAME` | Domaine personnalisé pour GitHub Pages |
-| `seo-pages.json` | Source de vérité SEO par page |
-| `SEO-PLAYBOOK.md` | Workflow SEO et statuts des pages |
-| `IMPLEMENTATION_MEMORY.md` | Mémoire technique durable du projet |
-| `scripts/` | Génération sitemap / robots / llms + validation SEO |
-| `guides/` | Pages SEO éditoriales générées |
-| `coding/CHANTIER_A_FAIRE.md` | Priorités et prochains chantiers |
+| `index.html`, `fr/index.html` | Page d'accueil (EN, FR) : défi gratuit, coaching, FAQ |
+| `challenge.html`, `fr/defi.html` | Défi amitié de 7 jours (verrouillé jusqu'à l'inscription) |
+| `challenge-confirmed.html`, `fr/defi-confirme.html` | Page après la confirmation de l'email (Kit) |
+| `quiz.html`, `fr/quiz.html` | Quiz de 5 questions |
+| `tracker.html`, `fr/tracker.html` | Suivi des heures passées ensemble (données dans le navigateur) |
+| `terms.html`, `privacy.html`, `disclaimer.html`, `refund-cancellation.html` | Pages légales (EN) |
+| `fr/conditions.html`, `fr/confidentialite.html`, `fr/avertissement.html`, `fr/remboursement-annulation.html` | Pages légales (FR) |
+| `thank-you.html`, `intake.html` | Après paiement (pas encore utilisées) |
+| `funnel-tracking.js` | Événements GoatCounter du parcours (clics défi, coaching, inscription) |
+| `Fcoaching.css` | Feuille de style unique (design tokens, mode sombre) |
+| `seo-pages.json` | Source de vérité SEO : pages et contenu des guides anglais |
+| `guides/` | Guides anglais, **générés** depuis `seo-pages.json` |
+| `fr/guides/` | Guides français, écrits à la main (`scripts/build-fr-guide.py` pour en créer) |
+| `_config.yml` | Exclut du site publié les notes, scripts et fichiers de travail |
+| `scripts/` | Génération guides / sitemap / robots / llms / RSS + vérifications |
 
-## Mode actuel : liste d'attente
+## Parcours actuel
 
-Le site est en mode **liste d'attente**. Le bouton principal pointe vers `#waitlist` (formulaire Kit). Stripe n'est pas encore actif.
+1. Le visiteur s'inscrit au défi avec son email (formulaire Kit 9503059 en anglais, 9656904 en français).
+2. Kit le renvoie directement sur `challenge.html?unlocked=1` (ou `fr/defi.html?unlocked=1`) : le défi s'ouvre tout de suite.
+3. Kit envoie un mail de confirmation, puis un mail par jour pendant 7 jours. Les liens `#day-N` de ces mails débloquent aussi la page (et sont convertis en `#jour-N` côté français).
+4. Coaching : pas de place ouverte pour l'instant. Les visiteurs demandent une place par email (`contact@thefriendshippractice.com`). Stripe n'est pas encore actif.
 
-Quand une place se libère :
-- Remplacer `[[ADD_STRIPE_CHECKOUT_URL]]` par le lien Stripe Checkout dans `index.html`
-- Mettre à jour la section `#waitlist` en `#price` dans index.html
-- Mettre à jour les CTAs de nav dans les pages légales
+## Modifier un guide anglais
 
-Déjà renseignés :
+Les guides anglais sont regénérés à chaque `npm run publish:seo`. Toute modification faite directement dans `guides/*/index.html` est écrasée : modifier `seo-pages.json`, puis lancer `npm run publish:seo`.
 
-- Email de contact : `contact@thefriendshippractice.com`
-- Date d'entrée en vigueur : `January 7, 2026`
-- Juridiction indiquée dans les Terms : `the State of Hawaii, United States`
-- Page thank-you : bouton email vers `contact@thefriendshippractice.com`
+Les vérifications tournent aussi sur GitHub à chaque pull request (`.github/workflows/site-checks.yml`).
 
 ## Images et icônes
 
@@ -65,7 +61,7 @@ L'image Open Graph utilisée par les balises sociales est :
 
 ## Stack
 
-- HTML5 pur, aucun JavaScript
+- HTML5 et CSS, avec un peu de JavaScript pour le défi, le quiz, le suivi et la mesure d'audience
 - CSS unique avec design tokens (variables CSS)
 - Polices système (zéro requête externe)
 - FAQ accessible via `<details>` natif

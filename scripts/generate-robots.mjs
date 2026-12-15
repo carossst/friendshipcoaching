@@ -8,17 +8,17 @@ const seo = JSON.parse(fs.readFileSync(path.join(ROOT, "seo-pages.json"), "utf8"
 const outPath = path.join(ROOT, "robots.txt");
 const BASE = String(seo.defaults.baseUrl).replace(/\/+$/, "");
 
-const privatePaths = (seo.pages || [])
-  .filter((page) => page.status === "private")
-  .map((page) => `Disallow: ${page.path}`);
+// Transactional pages carry <meta name="robots" content="noindex">.
+// They are not blocked here: a crawler that cannot fetch a page never sees
+// its noindex, and may still list the bare URL in search results.
+const privatePages = (seo.pages || []).filter((page) => page.status === "private");
 
 const lines = [
   "# robots.txt - thefriendshippractice.com",
-  "# Public pages may be crawled. Transactional pages stay out of search.",
+  "# All pages may be crawled. Transactional pages stay out of search with a noindex tag.",
   "",
   "User-agent: *",
   "Allow: /",
-  ...privatePaths,
   "",
   "User-agent: OAI-SearchBot",
   "Allow: /",
@@ -49,4 +49,4 @@ const lines = [
 ];
 
 fs.writeFileSync(outPath, lines.join("\n"), "utf8");
-console.log(`robots.txt written: ${privatePaths.length} transactional paths disallowed.`);
+console.log(`robots.txt written: ${privatePages.length} transactional pages left to their noindex tag.`);
