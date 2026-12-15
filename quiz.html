@@ -38,7 +38,13 @@
     .c-progress__dot.is-current { background: var(--color-accent); opacity: 0.4; }
 
     /* Questions: one at a time */
-    .c-quiz__q { display: none; }
+    .c-quiz__q { display: none; border: 0; margin: 0; padding: 0; min-width: 0; }
+    .c-quiz__legend { display: block; width: 100%; padding: 0; }
+    .c-quiz__legend:focus { outline: none; }
+    .c-quiz__legend:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+    .c-quiz__legend .c-quiz__q-number, .c-quiz__legend .c-quiz__q-text { display: block; }
+    .c-quiz__nav { display: flex; gap: var(--space-3); margin-top: var(--space-6); flex-wrap: wrap; }
+    .c-quiz__nav .c-btn[disabled] { opacity: 0.45; cursor: not-allowed; }
     .c-quiz__q.is-active { display: block; animation: q-in 0.22s ease; }
     @keyframes q-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     .c-quiz__q-number { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink-subtle); margin-bottom: var(--space-2); }
@@ -49,6 +55,7 @@
     .c-quiz__option:has(input:checked) .c-quiz__option-label { color: var(--color-accent); font-weight: 500; }
     .c-quiz__hint { font-size: 0.8125rem; color: var(--color-ink-subtle); margin-top: var(--space-5); }
     .c-quiz__submit { margin-top: var(--space-6); display: none; }
+    .c-quiz__submit .c-quiz__nav { margin-top: 0; }
     .c-quiz-err { display: none; color: var(--color-accent); font-size: 0.875rem; margin-top: var(--space-4); font-weight: 500; }
     .c-quiz-err.is-visible { display: block; }
 
@@ -110,54 +117,53 @@
 
         <form class="c-quiz" id="quiz-form" novalidate>
 
-          <div class="c-quiz__q">
-            <p class="c-quiz__q-number">Question 1 of 5</p>
-            <p class="c-quiz__q-text">When you think about your friendship life right now, what feels most true?</p>
+          <fieldset class="c-quiz__q">
+            <legend class="c-quiz__legend" tabindex="-1"><span class="c-quiz__q-number">Question 1 of 5</span><span class="c-quiz__q-text">When you think about your friendship life right now, what feels most true?</span></legend>
             <label class="c-quiz__option"><input type="radio" name="q1" value="A"> <span class="c-quiz__option-label">I'd like to meet new people but I'm not sure how to start.</span></label>
             <label class="c-quiz__option"><input type="radio" name="q1" value="B"> <span class="c-quiz__option-label">I have people I like, but we drift. I mean to reach out and then don't.</span></label>
             <label class="c-quiz__option"><input type="radio" name="q1" value="C"> <span class="c-quiz__option-label">I put in a lot of effort but it doesn't always feel mutual.</span></label>
             <label class="c-quiz__option"><input type="radio" name="q1" value="D"> <span class="c-quiz__option-label">I'm in a new place and starting from scratch.</span></label>
-            <p class="c-quiz__hint">Select one to continue.</p>
-          </div>
+            <p class="c-quiz__hint">Choose an answer, then press Next.</p>
+            <div class="c-quiz__nav"><button type="button" class="c-btn c-btn--primary c-btn--sm c-quiz__next" disabled>Next</button></div>
+          </fieldset>
 
-          <div class="c-quiz__q">
-            <p class="c-quiz__q-number">Question 2 of 5</p>
-            <p class="c-quiz__q-text">What usually happens after a good conversation with someone new?</p>
+          <fieldset class="c-quiz__q">
+            <legend class="c-quiz__legend" tabindex="-1"><span class="c-quiz__q-number">Question 2 of 5</span><span class="c-quiz__q-text">What usually happens after a good conversation with someone new?</span></legend>
             <label class="c-quiz__option"><input type="radio" name="q2" value="A"> <span class="c-quiz__option-label">I hope we run into each other again.</span></label>
             <label class="c-quiz__option"><input type="radio" name="q2" value="B"> <span class="c-quiz__option-label">I think about following up but often don't get around to it.</span></label>
             <label class="c-quiz__option"><input type="radio" name="q2" value="C"> <span class="c-quiz__option-label">I follow up right away, but then feel like I'm the one doing all the work.</span></label>
             <label class="c-quiz__option"><input type="radio" name="q2" value="D"> <span class="c-quiz__option-label">I enjoy it, but worry I won't see them again in this new city.</span></label>
-          </div>
+            <div class="c-quiz__nav"><button type="button" class="c-btn c-btn--ghost c-btn--sm c-quiz__back">Back</button><button type="button" class="c-btn c-btn--primary c-btn--sm c-quiz__next" disabled>Next</button></div>
+          </fieldset>
 
-          <div class="c-quiz__q">
-            <p class="c-quiz__q-number">Question 3 of 5</p>
-            <p class="c-quiz__q-text">What does your current social life feel like most days?</p>
+          <fieldset class="c-quiz__q">
+            <legend class="c-quiz__legend" tabindex="-1"><span class="c-quiz__q-number">Question 3 of 5</span><span class="c-quiz__q-text">What does your current social life feel like most days?</span></legend>
             <label class="c-quiz__option"><input type="radio" name="q3" value="A"> <span class="c-quiz__option-label">A bit thin. Not many people to call.</span></label>
             <label class="c-quiz__option"><input type="radio" name="q3" value="B"> <span class="c-quiz__option-label">There are people I like, but things fade when I'm not pushing them.</span></label>
             <label class="c-quiz__option"><input type="radio" name="q3" value="C"> <span class="c-quiz__option-label">I have people, but the energy isn't always reciprocal.</span></label>
             <label class="c-quiz__option"><input type="radio" name="q3" value="D"> <span class="c-quiz__option-label">Very new. I'm just getting started somewhere.</span></label>
-          </div>
+            <div class="c-quiz__nav"><button type="button" class="c-btn c-btn--ghost c-btn--sm c-quiz__back">Back</button><button type="button" class="c-btn c-btn--primary c-btn--sm c-quiz__next" disabled>Next</button></div>
+          </fieldset>
 
-          <div class="c-quiz__q">
-            <p class="c-quiz__q-number">Question 4 of 5</p>
-            <p class="c-quiz__q-text">What feels most like the friction in your friendship life right now?</p>
+          <fieldset class="c-quiz__q">
+            <legend class="c-quiz__legend" tabindex="-1"><span class="c-quiz__q-number">Question 4 of 5</span><span class="c-quiz__q-text">What feels most like the friction in your friendship life right now?</span></legend>
             <label class="c-quiz__option"><input type="radio" name="q4" value="A"> <span class="c-quiz__option-label">I don't know where to meet people who would actually fit.</span></label>
             <label class="c-quiz__option"><input type="radio" name="q4" value="B"> <span class="c-quiz__option-label">I initiate, then let it drop. Things never quite solidify.</span></label>
             <label class="c-quiz__option"><input type="radio" name="q4" value="C"> <span class="c-quiz__option-label">I show up, I remember, I check in, but I'm not sure others do the same.</span></label>
             <label class="c-quiz__option"><input type="radio" name="q4" value="D"> <span class="c-quiz__option-label">Everything feels unfamiliar: the city, the routines, the people.</span></label>
-          </div>
+            <div class="c-quiz__nav"><button type="button" class="c-btn c-btn--ghost c-btn--sm c-quiz__back">Back</button><button type="button" class="c-btn c-btn--primary c-btn--sm c-quiz__next" disabled>Next</button></div>
+          </fieldset>
 
-          <div class="c-quiz__q">
-            <p class="c-quiz__q-number">Question 5 of 5</p>
-            <p class="c-quiz__q-text">If you could change one thing about your friendship life right now, it would be...</p>
+          <fieldset class="c-quiz__q">
+            <legend class="c-quiz__legend" tabindex="-1"><span class="c-quiz__q-number">Question 5 of 5</span><span class="c-quiz__q-text">If you could change one thing about your friendship life right now, it would be...</span></legend>
             <label class="c-quiz__option"><input type="radio" name="q5" value="A"> <span class="c-quiz__option-label">Having more promising people in my orbit.</span></label>
             <label class="c-quiz__option"><input type="radio" name="q5" value="B"> <span class="c-quiz__option-label">Actually following through on the connections I already have.</span></label>
             <label class="c-quiz__option"><input type="radio" name="q5" value="C"> <span class="c-quiz__option-label">Feeling less like the one who always makes the effort.</span></label>
             <label class="c-quiz__option"><input type="radio" name="q5" value="D"> <span class="c-quiz__option-label">Having at least one real local friend to count on.</span></label>
-          </div>
+          </fieldset>
 
           <div class="c-quiz__submit" id="quiz-submit">
-            <button type="submit" class="c-btn c-btn--primary c-btn--lg">See my result</button>
+            <div class="c-quiz__nav"><button type="button" class="c-btn c-btn--ghost c-btn--lg c-quiz__back">Back</button><button type="submit" class="c-btn c-btn--primary c-btn--lg">See my result</button></div>
             <p class="c-quiz-err" id="quiz-err" role="alert">Please answer all five questions before continuing.</p>
           </div>
 
@@ -276,13 +282,13 @@
       var qs      = document.querySelectorAll('.c-quiz__q');
       var current = 0;
       var answers = {};
+      var restoredResult = null;
 
       /* ── Restore from sessionStorage ──────────────────────────────── */
       try {
         var saved = JSON.parse(sessionStorage.getItem('quiz_v1') || 'null');
         if (saved && saved.result) {
-          renderResult(saved.result, saved.secondary);
-          return;
+          restoredResult = saved;
         }
         if (saved && saved.answers) {
           answers = saved.answers;
@@ -293,13 +299,7 @@
               if (inp) inp.checked = true;
             }
           });
-          if (answers['q5']) {
-            showQ(4);
-            dotsAwaitingSubmit();
-            submit.style.display = 'block';
-          } else {
-            showQ(current);
-          }
+          showQ(Math.min(Math.max(current, 0), NAMES.length - 1));
         } else {
           showQ(current);
         }
@@ -307,19 +307,26 @@
         showQ(current);
       }
 
-      /* ── Radio: record answer and auto-advance ─────────────────────── */
+      /* ── Radio: record answer (no auto-advance: Next moves on) ───── */
       NAMES.forEach(function (name, idx) {
         form.querySelectorAll('input[name="' + name + '"]').forEach(function (input) {
           input.addEventListener('change', function () {
             answers[name] = this.value;
             saveState();
-            if (idx < NAMES.length - 1) {
-              setTimeout(function () { showQ(idx + 1); }, 280);
-            } else {
-              dotsAwaitingSubmit();
-              submit.style.display = 'block';
-            }
+            updateControls();
           });
+        });
+      });
+
+      /* ── Next / Back ──────────────────────────────────────────────── */
+      form.querySelectorAll('.c-quiz__next').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (answers[NAMES[current]] && current < NAMES.length - 1) { showQ(current + 1, true); saveState(); }
+        });
+      });
+      form.querySelectorAll('.c-quiz__back').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (current > 0) { showQ(current - 1, true); saveState(); }
         });
       });
 
@@ -336,7 +343,12 @@
 
         var counts = { A: 0, B: 0, C: 0, D: 0 };
         NAMES.forEach(function (n) { counts[answers[n]]++; });
-        var sorted = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
+        var sorted = Object.keys(counts).sort(function (a, b) {
+          if (counts[b] !== counts[a]) return counts[b] - counts[a];
+          if (a === answers.q1) return -1;
+          if (b === answers.q1) return 1;
+          return a < b ? -1 : 1;
+        });
         var winner = sorted[0];
         var runner = (counts[sorted[1]] >= counts[winner] - 1 && counts[sorted[1]] > 0) ? sorted[1] : null;
 
@@ -356,23 +368,38 @@
           document.querySelectorAll('.c-result').forEach(function (el) { el.classList.remove('is-visible'); });
           document.querySelectorAll('.c-result__secondary').forEach(function (el) { el.style.display = ''; el.innerHTML = ''; });
           form.style.display = '';
-          submit.style.display = 'none';
           showQ(0);
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       });
 
+      if (restoredResult) renderResult(restoredResult.result, restoredResult.secondary);
+
       /* ── Helpers ─────────────────────────────────────────────────────── */
-      function showQ(idx) {
+      function showQ(idx, moveFocus) {
         current = idx;
         qs.forEach(function (q, i) { q.classList.toggle('is-active', i === idx); });
         // 7 dots: dot[0]=started, dots[1-5]=Q1-Q5, dot[6]=result
-        // dots[0..idx] = done (started + answered), dots[idx+1] = current Q
         dots.forEach(function (dot, i) {
           dot.classList.remove('is-done', 'is-current');
           if (i <= idx) dot.classList.add('is-done');
           else if (i === idx + 1) dot.classList.add('is-current');
         });
+        updateControls();
+        if (moveFocus && qs[idx]) {
+          var legend = qs[idx].querySelector('legend');
+          if (legend) legend.focus();
+        }
+      }
+
+      function updateControls() {
+        qs.forEach(function (q, i) {
+          var next = q.querySelector('.c-quiz__next');
+          if (next) next.disabled = !answers[NAMES[i]];
+        });
+        var last = current === NAMES.length - 1;
+        submit.style.display = last ? 'block' : 'none';
+        if (last && answers[NAMES[current]]) dotsAwaitingSubmit();
       }
 
       function dotsAwaitingSubmit() {
