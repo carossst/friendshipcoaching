@@ -456,6 +456,17 @@
       return unlocked;
     }
 
+    // The challenge emails link to #day-N, while this page names its days #jour-N.
+    var emailDayHash = /^#day-([1-7])$/.exec(window.location.hash);
+    if (emailDayHash && window.history && window.history.replaceState) {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search + "#jour-" + emailDayHash[1]);
+    }
+
+    // Links in the challenge emails point to a day: someone arriving from them has already signed up.
+    if (emailDayHash || /^#jour-[1-7]$/.test(window.location.hash)) {
+      markUnlocked();
+    }
+
     if (/(?:^|[?&])unlocked=1(?:&|$)/.test(window.location.search)) {
       markUnlocked();
       if (window.history && window.history.replaceState) {
@@ -775,6 +786,14 @@
       startLink.textContent = "Entrez votre email pour commencer";
       if (progressLink) {
         progressLink.setAttribute("href", "#debloquer");
+      }
+    }
+
+    // The day was hidden behind the gate when the browser tried to jump to it, so jump now.
+    if (unlocked && window.location.hash.length > 1) {
+      var hashTarget = document.getElementById(window.location.hash.slice(1));
+      if (hashTarget && !hashTarget.hidden && hashTarget.scrollIntoView) {
+        hashTarget.scrollIntoView();
       }
     }
   }());

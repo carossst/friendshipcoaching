@@ -491,6 +491,11 @@
       return unlocked;
     }
 
+    // Links in the challenge emails point to #day-N: someone arriving from them has already signed up.
+    if (/^#day-[1-7]$/.test(window.location.hash)) {
+      markUnlocked();
+    }
+
     if (/(?:^|[?&])unlocked=1(?:&|$)/.test(window.location.search)) {
       markUnlocked();
       if (window.history && window.history.replaceState) {
@@ -853,6 +858,14 @@
       startLink.textContent = "Enter your email to start";
       if (progressLink) {
         progressLink.setAttribute("href", "#unlock");
+      }
+    }
+
+    // The day was hidden behind the gate when the browser tried to jump to it, so jump now.
+    if (unlocked && window.location.hash.length > 1) {
+      var hashTarget = document.getElementById(window.location.hash.slice(1));
+      if (hashTarget && !hashTarget.hidden && hashTarget.scrollIntoView) {
+        hashTarget.scrollIntoView();
       }
     }
   }());
