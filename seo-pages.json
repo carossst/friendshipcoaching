@@ -128,7 +128,7 @@
       "ogDescription": "Privacy policy for The Friendship Practice by Carole Stromboni.",
       "changefreq": "yearly",
       "priority": "0.3",
-      "lastmod": "2026-08-15"
+      "lastmod": "2026-12-15"
     },
     {
       "file": "disclaimer.html",
@@ -610,6 +610,50 @@
       "changefreq": "weekly",
       "priority": "0.7",
       "lastmod": "2026-08-25"
+    },
+    {
+      "file": "fr/confidentialite.html",
+      "path": "/fr/confidentialite.html",
+      "status": "live",
+      "title": "Politique de confidentialité | The Friendship Practice",
+      "description": "Politique de confidentialité de The Friendship Practice, par Carole Stromboni : données collectées, outils utilisés, durée de conservation et vos droits.",
+      "ogDescription": "Politique de confidentialité de The Friendship Practice, par Carole Stromboni : données collectées, outils utilisés, durée de conservation et vos droits.",
+      "changefreq": "yearly",
+      "priority": "0.3",
+      "lastmod": "2026-12-15"
+    },
+    {
+      "file": "fr/conditions.html",
+      "path": "/fr/conditions.html",
+      "status": "live",
+      "title": "Conditions générales | The Friendship Practice",
+      "description": "Conditions générales de The Friendship Practice : le service de coaching, le paiement, les remboursements et le report des séances.",
+      "ogDescription": "Conditions générales de The Friendship Practice : le service de coaching, le paiement, les remboursements et le report des séances.",
+      "changefreq": "yearly",
+      "priority": "0.3",
+      "lastmod": "2026-12-15"
+    },
+    {
+      "file": "fr/remboursement-annulation.html",
+      "path": "/fr/remboursement-annulation.html",
+      "status": "live",
+      "title": "Remboursement et annulation | The Friendship Practice",
+      "description": "Politique de remboursement et d’annulation de The Friendship Practice : remboursement avant la première séance, report, séances manquées et expiration.",
+      "ogDescription": "Politique de remboursement et d’annulation de The Friendship Practice : remboursement avant la première séance, report, séances manquées et expiration.",
+      "changefreq": "yearly",
+      "priority": "0.3",
+      "lastmod": "2026-12-15"
+    },
+    {
+      "file": "fr/avertissement.html",
+      "path": "/fr/avertissement.html",
+      "status": "live",
+      "title": "Avertissement | The Friendship Practice",
+      "description": "Avertissement de The Friendship Practice : un coaching pratique sur l’amitié, pas une thérapie ni un soutien de crise.",
+      "ogDescription": "Avertissement de The Friendship Practice : un coaching pratique sur l’amitié, pas une thérapie ni un soutien de crise.",
+      "changefreq": "yearly",
+      "priority": "0.3",
+      "lastmod": "2026-12-15"
     }
   ],
   "guides": [
