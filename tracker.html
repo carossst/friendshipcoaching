@@ -306,6 +306,27 @@
       .replace(/'/g, '&#39;');
   }
 
+  // Keep only well-formed entries from an imported backup file.
+  function cleanContacts(list) {
+    function count(v) { var n = Math.floor(Number(v)); return isFinite(n) && n > 0 ? n : 0; }
+    function day(v) { return typeof v === 'string' && /^\d{4}-\d{2}-\d{2}/.test(v) ? v.slice(0, 10) : today(); }
+    return list.filter(function (c) {
+      return c && typeof c.name === 'string' && c.name.trim();
+    }).map(function (c) {
+      var hours = Number(c.hours);
+      return {
+        id: typeof c.id === 'string' && c.id ? c.id.slice(0, 40) : uid(),
+        name: c.name.trim().slice(0, 60),
+        hours: isFinite(hours) && hours > 0 ? Math.round(hours * 10) / 10 : 0,
+        logs: count(c.logs),
+        realCount: count(c.realCount),
+        offCount: count(c.offCount),
+        dateAdded: day(c.dateAdded),
+        lastUpdated: day(c.lastUpdated)
+      };
+    });
+  }
+
   function uid() {
     return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
   }
@@ -436,7 +457,7 @@
           '<div class="c-progress__bar" style="--progress:' + s.progress.toFixed(1) + '%"></div>' +
         '</div>' +
         '<div class="c-contact-card__meta">' +
-          '<span><strong>' + contact.hours + 'h</strong> logged</span>' +
+          '<span><strong>' + esc(String(contact.hours)) + 'h</strong> logged</span>' +
           '<span>' + esc(s.next) + '</span>' +
         '</div>' +
         qualityWarning(contact) +
@@ -596,10 +617,19 @@
       try {
         var data = JSON.parse(ev.target.result);
         if (!data.contacts || !Array.isArray(data.contacts)) throw new Error('invalid');
-        saveContacts(data.contacts);
-        if (data.persona) {
-          localStorage.setItem(PERSONA_KEY, data.persona);
-          document.getElementById('personaSelect').value = data.persona;
+        var incoming = cleanContacts(data.contacts);
+        var current = getContacts().length;
+        if (current > 0 && !window.confirm('Replace the ' + current + (current === 1 ? ' person' : ' people') + ' saved in this browser with the ' + incoming.length + ' from this file?')) {
+          msg.textContent = 'Nothing was changed.';
+          msg.style.color = 'var(--color-ink-muted)';
+          msg.style.display = 'block';
+          e.target.value = '';
+          return;
+        }
+        saveContacts(incoming);
+        if (data.persona && document.querySelector('#personaSelect option[value="' + String(data.persona).replace(/[^a-z-]/g, '') + '"]')) {
+          localStorage.setItem(PERSONA_KEY, String(data.persona));
+          document.getElementById('personaSelect').value = String(data.persona);
         }
         renderContacts();
         msg.textContent = 'Data restored successfully.';
