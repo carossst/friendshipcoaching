@@ -1,0 +1,21 @@
+name: Site checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # seo-pages.json must match the published HTML, or the next publish:seo overwrites edits.
+      - run: npm run test:seo
+      - run: npm run lint:editorial
+      - run: npm run check:credentials
+      - run: npm run check:faq
+      - run: npm run check:links

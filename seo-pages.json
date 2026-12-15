@@ -90,12 +90,12 @@
       "file": "index.html",
       "path": "/",
       "status": "live",
-      "title": "How to Make Friends as an Adult | The Friendship Practice",
+      "title": "Friendship Coaching for Adults | The Friendship Practice",
       "description": "The Friendship Practice helps adults make new friends, reconnect with old friends, and deepen current friendships through simple, real-life practice.",
       "ogDescription": "A practical friendship coaching practice for adults who want to make new friends, reconnect, and deepen current friendships.",
       "changefreq": "monthly",
       "priority": "1.0",
-      "lastmod": "2026-09-19"
+      "lastmod": "2026-11-15"
     },
     {
       "file": "challenge.html",
@@ -340,12 +340,12 @@
       "file": "fr/guides/renouer-avec-un-ancien-ami/index.html",
       "path": "/fr/guides/renouer-avec-un-ancien-ami/",
       "status": "live",
-      "title": "Renouer avec un ancien ami | The Friendship Practice",
-      "description": "Renouer avec un ancien ami est presque toujours plus simple que l'histoire qu'on se raconte avant d'écrire. Voici quoi dire, et comment proposer la suite.",
+      "title": "Renouer avec un ancien ami : quel message envoyer ?",
+      "description": "Comment renouer avec un ancien ami après des années de silence ? Découvrez quoi écrire dans votre premier message et comment proposer des retrouvailles.",
       "ogDescription": "Renouer avec un ancien ami est presque toujours plus simple que l'histoire qu'on se raconte avant d'écrire. Voici quoi dire.",
       "changefreq": "monthly",
       "priority": "0.7",
-      "lastmod": "2026-08-19"
+      "lastmod": "2026-10-12"
     },
     {
       "file": "fr/guides/se-faire-des-amis-apres-30-ans/index.html",
@@ -373,23 +373,23 @@
       "file": "fr/guides/pourquoi-les-amities-se-perdent/index.html",
       "path": "/fr/guides/pourquoi-les-amities-se-perdent/",
       "status": "live",
-      "title": "Pourquoi les amitiés se perdent | The Friendship Practice",
-      "description": "Beaucoup d'amitiés adultes ne se terminent pas brutalement. Elles s'éloignent doucement, sans dispute ni décision. Voici pourquoi, et comment les rattraper à temps.",
+      "title": "Pourquoi les amitiés se perdent et comment les préserver",
+      "description": "Pourquoi perd-on des amis sans même se disputer ? Découvrez pourquoi les amitiés s'éloignent avec le temps et comment reprendre contact avant qu'il soit trop tard.",
       "ogDescription": "Beaucoup d'amitiés adultes ne se terminent pas brutalement. Elles s'éloignent doucement. Voici pourquoi, et comment les rattraper.",
       "changefreq": "monthly",
       "priority": "0.7",
-      "lastmod": "2026-08-20"
+      "lastmod": "2026-10-12"
     },
     {
       "file": "fr/guides/amitie-a-sens-unique/index.html",
       "path": "/fr/guides/amitie-a-sens-unique/",
       "status": "live",
-      "title": "Amitié à sens unique : la reconnaître et agir | The Friendship Practice",
-      "description": "Vous êtes la seule personne qui écrit, propose et relance ? Voici comment reconnaître une amitié à sens unique, et décider quoi en faire.",
+      "title": "Amitié à sens unique : comment réagir ?",
+      "description": "Vous êtes toujours la personne qui écrit ou propose de se voir ? Découvrez les signes d’une amitié à sens unique et comment réagir sans tout rompre.",
       "ogDescription": "Vous êtes la seule personne qui écrit, propose et relance ? Comment reconnaître une amitié à sens unique, et décider quoi en faire.",
       "changefreq": "monthly",
       "priority": "0.7",
-      "lastmod": "2026-08-19"
+      "lastmod": "2026-10-12"
     },
     {
       "file": "fr/guides/rencontrer-du-monde-dans-une-nouvelle-ville/index.html",
@@ -2435,11 +2435,11 @@
       "slug": "how-to-know-if-someone-wants-to-be-your-friend",
       "status": "live",
       "datePublished": "2026-06-30",
-      "lastmod": "2026-08-25",
-      "title": "How to Know if Someone Wants to Be Your Friend | The Friendship Practice",
-      "description": "Reading the signals of mutual interest is one of the hardest parts of adult friendship. A practical guide to recognizing when a connection has real potential.",
+      "lastmod": "2026-10-12",
+      "title": "Signs Someone Wants to Be Your Friend | The Friendship Practice",
+      "description": "Wondering if someone wants to be your friend or is just polite? Learn the signs of mutual interest, what not to overread, and one simple next step.",
       "h1": "How to know if someone wants to be your friend",
-      "lead": "The question of whether someone actually wants to be your friend is one most adults never ask out loud, but almost everyone wonders. The signals are usually there. Most people just don't know what to look for.",
+      "lead": "Are they genuinely interested in becoming friends, or just being polite? Look for follow-up messages, shared plans, curiosity, and consistent effort over time. No single signal proves anything — the pattern matters.",
       "intro": "You can tell whether someone wants to be your friend by watching what they do after a good conversation. Do they follow up? Engage with your messages? Suggest seeing each other again? What people do is a more reliable signal than how warm they seemed in the moment.",
       "pullQuote": "Being liked and being chosen are different things. The first is a moment. The second is a pattern. Watch what someone does when there's no social pressure to be warm.",
       "sections": [
@@ -2484,7 +2484,7 @@
           "h2": "What to do with the uncertainty",
           "paragraphs": [
             "The best answer to uncertainty is a small move. Send a short follow-up. Suggest a coffee. Share something fun. If they respond with warmth and energy, the interest is likely mutual.",
-            "If the response is lukewarm or absent, you have your answer without having invested much. Most adult friendship uncertainty resolves itself through small tests, not through trying to decode signals before taking any action. Once the signal is there, the next move is simple. See <a href=\"/guides/how-to-follow-up-after-meeting-someone/\">how to follow up after meeting someone</a>."
+            "If the response is lukewarm or absent, give it time and notice the pattern rather than treating one reply as a final verdict. Most adult friendship uncertainty resolves itself through small tests, not through trying to decode signals before taking any action. Once the signal is there, the next move is simple. See <a href=\"/guides/how-to-follow-up-after-meeting-someone/\">how to follow up after meeting someone</a>."
           ]
         }
       ],
@@ -2503,7 +2503,7 @@
         },
         {
           "q": "What if I am unsure whether my interest is mutual?",
-          "a": "Make a small move and read the response. Suggest something specific and low-stakes. A yes with follow-through signals interest. A vague answer or a no with no counter-suggestion tells you what you need to know without either of you having to say it explicitly."
+          "a": "Make a small move and read the response. Suggest something specific and low-stakes. A yes with follow-through signals interest. A vague answer or a no without a counter-suggestion can indicate limited availability or interest; look for a pattern rather than treating one response as proof."
         },
         {
           "q": "Someone I thought was becoming a friend suddenly went quiet. What happened?",
@@ -2518,7 +2518,7 @@
       "status": "live",
       "datePublished": "2026-06-30",
       "lastmod": "2026-09-19",
-      "title": "Friendship Coaching for Adults | How It Works | The Friendship Practice",
+      "title": "What Is Friendship Coaching? How It Works | The Friendship Practice",
       "description": "Friendship coaching helps adults make friends, reconnect, and follow through. See how Carole Stromboni’s practical 4-session online coaching works.",
       "h1": "Friendship coaching for adults: what it is and how it works",
       "lead": "Friendship coaching is practical, one-to-one support for adults who want to make new friends, reconnect, or build more consistent friendships. The Friendship Practice uses real situations, concrete next steps, and follow-through — not therapy or generic advice.",
@@ -2552,7 +2552,7 @@
         {
           "h2": "How The Friendship Practice works",
           "paragraphs": [
-            "The Friendship Practice is a private 4-session coaching package with Carole Stromboni. The package is $500. Sessions run 45 to 60 minutes online and are available in English or French.",
+            "The Friendship Practice is a private 4-session coaching package with Carole Stromboni. The package is <strong>$500</strong>. Sessions run 45 to 60 minutes online and are available in English or French.",
             "Each session focuses on one specific friendship situation: a reconnection you want to attempt, a new connection you want to deepen, a context you want to invest in, or a pattern you want to change. You leave with one concrete action step to try before the next session.",
             "New coaching spots open one at a time. The free 7-day Friendship Challenge is the easiest place to start: it helps you identify what needs attention first before you decide whether private coaching is the right next step."
           ],
@@ -2601,7 +2601,8 @@
           "a": "Yes. Private coaching sessions with Carole Stromboni are available in English or French."
         }
       ],
-      "alternateFr": "/fr/guides/quest-ce-que-le-coaching-en-amitie/"
+      "alternateFr": "/fr/guides/quest-ce-que-le-coaching-en-amitie/",
+      "breadcrumb": "What is friendship coaching?"
     },
     {
       "slug": "how-to-make-friends-as-a-new-parent",
