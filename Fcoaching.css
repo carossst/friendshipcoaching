@@ -1879,6 +1879,28 @@ select {
   color: var(--color-ink);
 }
 
+/* Kit signup form inside a guide's inline call to action */
+.c-inline-cta .c-kit-embed {
+  width: 100%;
+  max-width: 28rem;
+}
+
+.c-inline-cta .c-kit-embed .formkit-form {
+  margin: 0 auto;
+}
+
+/* Kit adds top padding on wide forms; inside the guide box it only adds a gap */
+.c-inline-cta .c-kit-embed .formkit-form [data-style="clean"] {
+  padding: 0 !important;
+}
+
+.c-inline-cta__note {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-ink-subtle);
+  text-align: center;
+}
+
 .c-connection {
   margin-top: var(--space-8);
   padding: var(--space-6) var(--space-8);
