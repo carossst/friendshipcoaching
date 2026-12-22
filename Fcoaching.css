@@ -1975,6 +1975,36 @@ select {
   img {
     filter: brightness(0.92);
   }
+
+  /* Surfaces whose light colours are written directly, not through tokens */
+  .c-nav {
+    background-color: rgb(32 23 17 / 0.82);
+  }
+
+  .u-bg-surface {
+    background: linear-gradient(180deg, rgb(43 33 26 / 0.76), rgb(46 36 28 / 0.92));
+  }
+
+  .c-btn--ghost,
+  .c-hero__label,
+  .c-about {
+    background-color: rgb(255 255 255 / 0.06);
+  }
+
+  /* The footer is white text on --color-ink, which turns light in dark mode */
+  .c-footer {
+    background-color: var(--color-bg-alt);
+    color: var(--color-ink);
+  }
+
+  .c-footer a:hover {
+    color: var(--color-accent);
+  }
+
+  .c-challenge-toast {
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
 }
 
 /* ============================================================

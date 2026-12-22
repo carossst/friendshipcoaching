@@ -248,10 +248,8 @@
         <p class="c-body u-text-sm u-color-muted u-mb-6">Your data is stored in this browser only. Export it to keep a backup or move it to another device. If you clear your browser cache or open this page from an email app, your data may not be visible. Restore it with an import.</p>
         <div class="u-flex u-flex-wrap u-gap-3">
           <button id="exportBtn" class="c-btn c-btn--ghost c-btn--sm">Export backup</button>
-          <label class="c-btn c-btn--ghost c-btn--sm">
-            Import backup
-            <input type="file" accept=".json" id="importFile" class="u-hidden">
-          </label>
+          <button type="button" id="importBtn" class="c-btn c-btn--ghost c-btn--sm">Import backup</button>
+          <input type="file" accept=".json" id="importFile" class="u-hidden">
         </div>
         <p id="importMsg" class="u-text-sm u-color-accent u-mt-4" style="display:none;"></p>
       </div>
@@ -488,6 +486,7 @@
       var contacts = getContacts().filter(function (c) { return c.id !== id; });
       saveContacts(contacts);
       renderContacts();
+      (document.querySelector('.js-script') || document.getElementById('exportBtn')).focus();
       return;
     }
 
@@ -607,6 +606,9 @@
   });
 
   // Import
+  document.getElementById('importBtn').addEventListener('click', function () {
+    document.getElementById('importFile').click();
+  });
   document.getElementById('importFile').addEventListener('change', function (e) {
     var file = e.target.files[0];
     var msg = document.getElementById('importMsg');
