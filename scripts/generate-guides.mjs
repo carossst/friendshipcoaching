@@ -7,6 +7,9 @@ const ROOT = process.cwd();
 const seo = JSON.parse(fs.readFileSync(path.join(ROOT, "seo-pages.json"), "utf8"));
 const BASE = String(seo.defaults.baseUrl).replace(/\/+$/, "");
 const ogImage = `${BASE}${seo.defaults.ogImage}`;
+// Kit signup form for the free challenge, copied from challenge.html so the
+// guides use the same form, redirect and spam check as the challenge page.
+const challengeForm = fs.readFileSync(path.join(ROOT, "scripts", "partials", "kit-challenge-form-en.html"), "utf8").trim();
 
 function esc(value) {
   return String(value)
@@ -125,9 +128,10 @@ function renderGuide(guide, allGuides) {
   const inlineCta = `
       <section class="u-section u-section--sm">
         <div class="u-container u-container--prose">
-          <aside class="c-inline-cta">
-            <p class="c-inline-cta__text">Reading is a good start. Doing is better. The free 7-day Friendship Challenge turns all of this into one small step a day.</p>
-            <a class="c-btn c-btn--primary" href="/challenge.html">Start the free 7-day challenge</a>
+          <aside class="c-inline-cta" id="challenge-form">
+            <p class="c-inline-cta__text">Reading is a good start. Doing is better. The free 7-day Friendship Challenge turns all of this into one small step a day. Enter your email to start today.</p>
+${challengeForm}
+            <p class="c-inline-cta__note">Free. One email a day during the challenge. Unsubscribe anytime.</p>
           </aside>
         </div>
       </section>`;
