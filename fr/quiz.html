@@ -356,6 +356,7 @@
         try { window.goatcounter.count({ path: 'quiz-fr-result-' + winner, title: 'Quiz FR result: ' + winner, event: true }); } catch (e) {}
 
         renderResult(winner, runner);
+        focusOn(document.querySelector('#result-' + winner + ' .c-result__profile'));
       });
 
       /* ── Retake ─────────────────────────────────────────────────────── */
@@ -369,6 +370,7 @@
           document.querySelectorAll('.c-result__secondary').forEach(function (el) { el.style.display = ''; el.innerHTML = ''; });
           form.style.display = '';
           showQ(0);
+          focusOn(qs[0].querySelector('legend'));
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       });
@@ -376,6 +378,13 @@
       if (restoredResult) renderResult(restoredResult.result, restoredResult.secondary);
 
       /* ── Helpers ─────────────────────────────────────────────────────── */
+      // Keep keyboard and screen reader users where the content changed.
+      function focusOn(el) {
+        if (!el) return;
+        el.setAttribute('tabindex', '-1');
+        el.focus({ preventScroll: true });
+      }
+
       function showQ(idx, moveFocus) {
         current = idx;
         qs.forEach(function (q, i) { q.classList.toggle('is-active', i === idx); });
